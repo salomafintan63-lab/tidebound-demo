@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a151e">
+<title>潮痕行记 · 八封来信｜试玩与实机影像</title>
+<meta name="description" content="在雾海公国，护港灯每十年向一名居民借走声音。这次，它喊出了一个孩子的名字。观看《潮痕行记》实机演示，探索群岛，下载 Windows 试玩版。">
+<meta property="og:title" content="潮痕行记 · 八封来信">
+<meta property="og:description" content="沿四条水路，找出藏在护港灯里的秘密。实机演示、群岛地图与 Windows 试玩版。">
+<meta property="og:image" content="https://salomafintan63-lab.github.io/tidebound-demo/shots/party.webp">
+<link rel="icon" href="beacon.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="ports.js"></script><script defer src="main.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="defs">
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 3.9Q6 2.7 7.1 3.3L21 11.35Q22 12 21 12.65L7.1 20.7Q6 21.3 6 20.1Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 4.9 10.3 3.7V11H2zM12 3.4 22 2v9H12zM2 12.7h8.3v7.6L2 19.1zM12 12.7h10V22l-10-1.45z"/></symbol>
+<symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M16.5 7.5l-2.6 6.4-6.4 2.6 2.6-6.4z"/><path d="m10.1 10.1 3.8 3.8"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 22C8 17 4.5 14 4.5 9.5a7.5 7.5 0 0 1 15 0C19.5 14 16 17 12 22Z"/><circle cx="12" cy="9.5" r="2.6"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+</svg>
+<header id="mast"><div class="wrap mast">
+<a class="brand" href="#home"><img alt="" src="beacon.svg">潮痕行记</a>
+<nav aria-label="主导航" id="nav"><a href="#home" aria-current="location">首页</a><a href="#films">演示影像</a><a href="#atlas">群岛漫游</a><a href="cast.html">旅人图鉴</a><a href="#start">试玩指南</a></nav>
+<a class="cap" href="https://github.com/salomafintan63-lab/tidebound-demo/releases/download/v5.1.0/Tidebound-V5-Win64.zip"><svg><use href="#windows"/></svg>下载试玩版</a>
+<button id="menu" type="button" aria-label="导航菜单" aria-controls="nav" aria-expanded="false"><svg><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+</div></header>
+<main>
+<section id="home" aria-label="潮痕行记">
+<div class="land"><img id="view" alt="枫井坡的红瓦屋、石阶与秋树" fetchpriority="high" src="shots/square.webp"></div>
+<div class="glow"></div>
+<div class="wrap hero">
+<div class="cover"><div class="english" lang="en">Tidebound</div>
+<h1>潮痕行记</h1>
+<div class="edition"><i></i>八封来信<i></i></div>
+<p>十年前，燕娘把声音借给了护港灯。<br>今夜，灯里传来她儿子的名字。</p>
+<div class="actions"><button class="gold" data-movie="voyage"><svg><use href="#play"/></svg>观看实机演示</button>
+<a class="ghost" href="sea.html"><svg><use href="#compass"/></svg>展开海图</a></div>
+</div>
+<div class="hero-foot">
+<span class="version">V5.1 <i></i> 单人像素 RPG</span>
+<div class="scenes"><span aria-live="polite"><svg><use href="#pin"/></svg><b id="where">枫井坡</b></span>
+<div class="dots" role="group" aria-label="切换封面场景">
+<button data-scene="square" aria-label="枫井坡" aria-pressed="true"></button><button data-scene="port" aria-label="回声港" aria-pressed="false"></button><button data-scene="snow" aria-label="烬雪山口" aria-pressed="false"></button>
+</div></div></div>
+</div>
+<div class="rim"></div>
+</section>
+<section id="films" class="wrap block">
+<h2>演示影像</h2>
+<div class="reel">
+<article><button class="still" data-movie="voyage" aria-label="播放从柏影岔道出发，时长一分十二秒"><img src="shots/sail.webp" alt="海鸥列岛的船帆和水面"><span class="circle"><svg><use href="#play"/></svg></span><time datetime="PT72S">01:12</time></button>
+<h3>从柏影岔道出发</h3><p>V5 首发实机录像　·　翻山、扬帆与三轮野战</p>
+<div class="cues"><button data-movie="voyage" data-time="5.033">暮色上坡</button><button data-movie="voyage" data-time="28.833">登船</button><button data-movie="voyage" data-time="50.1">弱点破盾</button></div></article>
+<article><button class="still" data-movie="letters" aria-label="播放八封来信，时长四十二秒"><img src="shots/party.webp" alt="四位旅人站在灯火照亮的石板路上"><span class="circle"><svg><use href="#play"/></svg></span><time datetime="PT42S">00:42</time></button>
+<h3>八封来信</h3><p>V5.1 实机截图导览　·　无声，配中文字幕</p>
+<div class="cues"><button data-movie="letters" data-time="3">选择旅人</button><button data-movie="letters" data-time="12">追踪密档</button><button data-movie="letters" data-time="33">同行篇</button></div></article>
+</div></section>
+<section class="band" id="atlas"><div class="wrap block">
+<h2>群岛漫游</h2>
+<div class="chart"><div class="frame"><button id="expand" aria-label="查看大图"><img id="island" loading="lazy" src="shots/00_dawn.webp" alt="柏影岔道日景"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div>
+<div class="field"><label for="district">选择地点</label><div class="selector"><select id="district"></select></div>
+<div class="switch" role="group" aria-label="选择地图视图"><button data-timeof="dawn" aria-pressed="true">白昼</button><button data-timeof="dusk" aria-pressed="false">夜晚</button><button data-timeof="route" aria-pressed="false">行旅图</button></div>
+<div aria-live="polite"><h3 id="clue"></h3><p id="hint"></p></div>
+<a id="roads" href="roads.html">查当地路线</a><a id="sea" href="sea.html">查看群岛海图</a></div></div>
+</div></section>
+<section class="wrap block" id="start">
+<h2>试玩指南</h2>
+<div class="guide"><div><h3>选一封信，走一条水路。</h3>
+<p>八位旅人从不同的故乡出发。走完同一条水路的两岸，就能听他们交换各自的发现。你在两岸的决定，会改变这场对话。</p>
+<a class="textlink" href="cast.html">翻阅八位旅人的招式与动作</a>
+<img class="fight" src="shots/battle.webp" alt="枫井坡回合战斗，右侧为顾白的六个招式" loading="lazy"></div>
+<div class="install">
+<h3>Windows 试玩版</h3>
+<p>64 位 Windows　/　DirectX 11　/　简体中文<br>完整解压 ZIP 后运行下列入口，无需安装 UE。</p>
+<dl><dt>Play.cmd</dt><dd>剧情与存档</dd><dt>Tour.cmd</dt><dd>自由漫游</dd><dt>Map.cmd</dt><dd>按编号选地点</dd><dt>Faces.cmd</dt><dd>旅人绘卷</dd><dt>Practice.cmd</dt><dd>练习招式</dd></dl>
+<p>WASD 移动，E 互动，Q 切换昼夜。按 V 打开行旅图后按 Q 追踪密档。剧情共用一个存档位，漫游和试招不写入剧情进度。</p>
+<a class="gold" href="https://github.com/salomafintan63-lab/tidebound-demo/releases/download/v5.1.0/Tidebound-V5-Win64.zip"><svg><use href="#windows"/></svg>下载试玩版 · 780 MB</a>
+<a class="textlink" href="Tidebound-V5-Win64.sha256" download>下载 SHA-256 校验值</a>
+</div></div>
+</section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#home"><img src="beacon.svg" alt="">潮痕行记</a><a href="https://github.com/salomafintan63-lab/tidebound-demo/releases/tag/v5.1.0">原片、字幕与版本说明 · GitHub</a></div></footer>
+<dialog id="viewer" aria-labelledby="caption"><div class="bar"><span id="caption"></span><button aria-label="关闭" id="close"><svg><use href="#x"/></svg></button></div><div id="screen"></div><a id="file" class="textlink" download>下载视频</a></dialog></body></html>
