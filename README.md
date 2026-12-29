@@ -4,6 +4,8 @@
 
 [打开演示站](https://salomafintan63-lab.github.io/tidebound-demo/)　·　[实机截图导览](https://salomafintan63-lab.github.io/tidebound-demo/media/harbor.mp4)　·　[旅人图鉴](https://salomafintan63-lab.github.io/tidebound-demo/cast.html)　·　[群岛海图](https://salomafintan63-lab.github.io/tidebound-demo/sea.html)
 
+[八人序幕实录](https://salomafintan63-lab.github.io/tidebound-demo/media/openings.mp4)　·　[序幕中文字幕](https://salomafintan63-lab.github.io/tidebound-demo/media/openings.srt)　·　[选一位旅人试读](https://salomafintan63-lab.github.io/tidebound-demo/#cast)
+
 ## V5.2 试玩版
 
 - 从八名旅人中选择一人，先在自己的故乡启程。个人故事交织成长途旅伴的同行篇，最后回到回声港。
