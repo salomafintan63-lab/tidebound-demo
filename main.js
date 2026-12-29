@@ -30,13 +30,14 @@ function watch(opening,at=0){
  const movie=document.createElement('video'),file=opening?'openings':'harbor',times=opening?travelers.map((h,i)=>[i*26,h[0]]):featured;
  movie.controls=true;movie.playsInline=true;movie.preload='metadata';movie.poster=art(opening?travelers[at][3]:4);
  movie.src='media/'+file+'.mp4';
- if(!opening){const tr=document.createElement('track');tr.kind='captions';tr.srclang='zh';tr.label='中文';tr.src='media/harbor.vtt';tr.default=true;movie.append(tr)}
+ {const tr=document.createElement('track');tr.kind='captions';tr.srclang='zh';tr.label='中文';tr.src='media/'+file+'.vtt';tr.default=!opening;movie.append(tr)}
  viewer(opening?'八人序幕':'井边的蓝火',movie);
  const play=()=>movie.play().catch(()=>{});
  const jump=i=>{movie.currentTime=times[i][0];mark(chapters,i);play()};
  buttons('chapters',times,(b,p)=>{b.textContent=p[1];b.title=Math.floor(p[0]/60)+':'+String(p[0]%60).padStart(2,'0')},jump);
  const link=document.createElement('a');link.href=movie.src;link.download=file+'.mp4';link.textContent='下载视频 ↓';chapters.append(link);
  movie.ontimeupdate=()=>{let k=0;times.forEach(([t],i)=>{if(t<=movie.currentTime)k=i});mark(chapters,k)};
+ if(opening){const btn=document.createElement('button');btn.textContent='试读本章';btn.onclick=()=>{const who=Math.min(7,Math.floor(movie.currentTime/26));dialog.close();dialog.addEventListener('close',()=>readScene(who),{once:true})};chapters.append(btn)}
  movie.onerror=()=>{if(movie.getAttribute('src'))$('viewtitle').textContent='视频暂时无法播放，可使用下方链接下载'};
  if(at)movie.addEventListener('loadedmetadata',()=>{movie.currentTime=times[at][0]},{once:true});mark(chapters,at);play()
 }
@@ -90,5 +91,3 @@ function readScene(index){
  buttons('chapters',travelers,(b,p)=>b.textContent=p[0],k=>{index=k;now=0;render();next.focus()});
  render();next.focus()
 }
-
-document.querySelector('[data-read]').onclick=()=>readScene(0)
