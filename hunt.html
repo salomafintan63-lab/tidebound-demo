@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>第二座回声港 · 狩猎地图</title>
+<style>
+:root{--paper:#f0e8d4;--muted:#b5beb9;--gold:#e2c086;--line:#c8b07b48;--book:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--paper);font:15px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif;background:radial-gradient(ellipse at left top,#1d3134,transparent 63%),#0b1418;min-height:100vh}
+main{width:min(94%,calc(138vh + 310px),1880px);margin:auto;padding:0 0 28px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;touch-action:manipulation}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+h1,h2,p{margin:0}
+header,nav,.bar,.caption,.paging,footer,.brand{display:flex;align-items:center}
+header{justify-content:space-between;margin:0 0 3vh;border-bottom:1px solid var(--line);gap:12px}
+.brand{gap:12px;white-space:nowrap}
+svg{color:var(--gold);flex:none}
+h1{font:600 clamp(19px,1.55vw,28px)/1.5 var(--book);letter-spacing:.08em}
+small{font:13px/1.5 "Microsoft YaHei UI",sans-serif;color:var(--muted);letter-spacing:.08em}
+nav{justify-content:space-between;gap:clamp(16px,2.3vw,48px)}
+nav button{position:relative;padding:24px 0;color:var(--muted);font:600 clamp(15px,1.1vw,19px) var(--book)}
+nav button[aria-pressed=true],button:hover{color:var(--gold)}
+nav button[aria-pressed=true]::after{content:"";position:absolute;bottom:-1px;height:2px;left:0;right:0;background:var(--gold)}
+i{font:16px Georgia,serif;color:var(--gold);margin-right:9px}
+article{display:grid;grid-template-columns:minmax(0,1fr) clamp(245px,20vw,348px);gap:clamp(22px,2.6vw,56px)}
+figure{margin:0;min-width:0}
+#stage{display:block;background:#020506;width:100%;aspect-ratio:16/9;position:relative;cursor:zoom-in;box-shadow:0 9px 26px #0004,0 0 0 1px var(--line)}
+img{display:block;width:100%;height:100%;object-fit:contain}
+#stage img{position:absolute;inset:0}
+#stage span{position:absolute;right:14px;bottom:14px;font-size:13px;padding:5px 12px;background:#0d161bd6;border:1px solid #edd3a477;opacity:0}
+#stage:hover span,#stage:focus-visible span{opacity:1}
+.caption{justify-content:space-between;gap:8px;padding:10px 0}
+#label{font:600 17px/1.6 var(--book);letter-spacing:.06em}
+#count{font:15px Georgia,serif;letter-spacing:.11em;color:var(--gold);margin-right:15px}
+.paging{flex:none;gap:8px}
+.paging button,.bar button{min-height:36px;min-width:44px;padding:4px 11px;border:1px solid var(--line)}
+.paging button:hover,.bar button:hover{border-color:var(--gold)}
+#strip{display:flex;gap:8px;overflow-x:auto;padding:4px 3px 7px;scrollbar-color:#8d7b5a #0f191d;scrollbar-width:thin}
+#strip button{flex:1 0 76px;max-width:22%;aspect-ratio:16/9;opacity:.58;position:relative}
+#strip img{position:absolute;inset:0;object-fit:cover}
+#strip button[aria-pressed=true]{outline:1px solid var(--gold);outline-offset:2px;opacity:1}
+#strip button:hover{opacity:1}
+aside{padding-top:2vh}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--gold);letter-spacing:.18em;font-size:13px}
+.eyebrow::after{content:"";height:1px;background:var(--line);flex:auto}
+h2{font:600 clamp(29px,2.33vw,46px)/1.32 var(--book);letter-spacing:.06em;margin:18px 0}
+#route{font:clamp(16px,1.15vw,22px)/1.85 var(--book);letter-spacing:.04em}
+.note{color:var(--muted);font-size:clamp(14px,.96vw,18px);margin:1.2em 0}
+strong{color:var(--gold);font-weight:500}
+#boss{font:600 19px/1.8 var(--book);margin:0 0 4px;color:var(--paper)}
+.note+div{margin:2.6vh 0 1.6vh}
+kbd{font:14px/1.65 Consolas,monospace;color:var(--paper);padding:2px 6px;border:1px solid var(--line);border-radius:3px}
+footer{border-top:1px solid var(--line);margin-top:2.3vh;padding-top:18px;color:var(--muted);font-size:14px;gap:12px 22px;flex-wrap:wrap}
+footer span{white-space:nowrap}
+dialog{background:#05090c;max-width:none;max-height:none;margin:0;width:100%;height:100%;padding:0;border:0;overflow:hidden;color:inherit}
+body:has(dialog[open]){overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+#viewer{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+#viewer img{cursor:zoom-in;margin:auto}
+#viewer.big img{height:auto;width:auto;min-width:100%;cursor:zoom-out}
+.bar{gap:10px;min-height:56px;padding:8px 2%;flex-wrap:wrap;border-top:1px solid var(--line)}
+#detail{flex:1}
+@media(max-width:1050px){header{display:block}.brand{padding:14px 0 4px}nav{justify-content:flex-start;gap:5vw}nav button{padding:14px 0}main{width:94%}aside{padding-top:0}}
+@media(max-width:830px){article{display:block}.brand{gap:8px}nav{gap:0;justify-content:space-between}header{margin-bottom:16px}nav i{display:none}nav button{font-size:clamp(13px,3.6vw,17px)}small{font-size:11px}aside{margin-top:20px}h2{margin:8px 0}#strip button{flex-basis:85px;max-width:38%}#label{font-size:15px}.paging{gap:4px}.paging button,.bar button{min-width:38px;padding:4px 8px}#count{margin-right:7px;font-size:13px}.bar{justify-content:center}#detail{flex:0 0 100%;text-align:center;font-size:14px}footer{gap:10px 14px;font-size:13px}.brand svg{width:30px}}
+
+#chapters{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin:0 0 14px}
+#chapters button{padding:4px 12px;border:1px solid var(--line);color:var(--muted);font-size:14px}
+#chapters button[aria-pressed="true"],#chapters button:hover{color:#141c1c;border-color:var(--gold);background:var(--gold)}
+</style>
+<main>
+<header>
+<div class="brand">
+<svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M11 11 24 18 37 11 30 24 37 37 24 30 11 37 18 24Z"/><path fill="#112125" d="M24 1 28 20 47 24 28 28 24 47 20 28 1 24 20 20Z"/><path fill="currentColor" d="M24 1V24L20 20ZM47 24H24L28 20ZM24 47V24L28 28ZM1 24H24L20 28Z"/></svg>
+<h1><a href="index.html#atlas" style="color:inherit;text-decoration:none">‹ 第二座回声港</a></h1><small>狩猎地图</small>
+</div>
+<nav id="zones" aria-label="选择狩猎区域"></nav>
+</header>
+<article>
+<figure><div id="chapters"><button data-shot="0">风景</button><button data-shot="1">罗盘</button><button data-shot="2">地形图</button><button data-shot="3">野外战</button><button data-shot="4">首领战</button></div>
+<button id="stage" aria-label="放大当前实机画面"><img id="frame" alt=""><span>放大查看 ↗</span></button>
+<figcaption>
+<div class="caption">
+<div aria-live="polite"><span id="count"></span><span id="label"></span></div>
+<div class="paging"><button data-by="-1" aria-label="上一张">←</button><button data-by="1" aria-label="下一张">→</button><button id="expand">放大</button></div>
+</div>
+<div id="strip" aria-label="实机截图"></div>
+</figcaption>
+</figure>
+<aside>
+<div class="eyebrow">旅人札记 · UE 实机</div>
+<h2 id="title"></h2>
+<p id="route"></p>
+<section class="note"><p id="boss"></p><p id="hint"></p></section>
+<div class="eyebrow">野外须知</div>
+<p class="note">入口和营地可以安心停留。离开安全区后，走得越远越容易遇敌。夜里尤其要当心。</p>
+<p class="note">在<strong>营火</strong>旁休整可为下一战添一层护盾。打开<strong>宝箱</strong>取得猎人徽章，往后在本地开战时多得 1 BP。</p>
+</aside>
+</article>
+<footer aria-label="游戏内操作">
+<strong>游戏内</strong>
+<span><kbd>Y</kbd> 扉页或主线步行时出发</span>
+<span><kbd>PgUp</kbd> <kbd>PgDn</kbd> 换地图</span>
+<span><kbd>G</kbd> 换领队</span><span><kbd>Q</kbd> 昼夜</span><span><kbd>V</kbd> 地图　← → 切换追踪目标</span><span><kbd>N</kbd> 迷你罗盘</span>
+<span><kbd>E</kbd> 互动或在旗前挑战首领</span><span><kbd>Tab</kbd> 步行时返回</span>
+</footer>
+<footer aria-label="图册操作"><strong>图册内</strong> 1 至 4 选地图　← → 翻图　F 放大　Esc 关闭大图</footer>
+</main>
+<dialog id="light" aria-label="实机大图">
+<div id="viewer"><img id="full" alt=""></div>
+<div class="bar"><span id="detail" aria-live="polite"></span><button data-by="-1">← 上一张</button><button data-by="1">下一张 →</button><button id="zoom">原尺寸</button><button id="close" autofocus>关闭</button></div>
+</dialog>
+<script>
+'use strict';
+const places=[{"title":"赤枫磨坊谷","shots":[{"label":"枫林水车","src":"hunting/f972b11ffe33.jpg"},{"label":"磨坊谷口","src":"hunting/3b670fb20bcb.jpg"},{"label":"谷地路线","src":"hunting/b3d8c62f3fa3.jpg"},{"label":"林中遭遇","src":"hunting/7d0415a15376.jpg"},{"label":"枫冠夜枭","src":"hunting/d193b668b84b.jpg"},{"label":"枫叶酒馆","src":"hunting/795f5207c495.jpg"},{"label":"酒馆灯火","src":"hunting/5d9e176cb88a.jpg"},{"label":"双塔山门","src":"hunting/75158685f281.jpg"},{"label":"城门夜哨","src":"hunting/f0eb1d9f6ef3.jpg"},{"label":"林间宝箱","src":"hunting/1ac2a11dd802.jpg"},{"label":"溪上石桥","src":"hunting/6231df2abe59.jpg"},{"label":"水车夜色","src":"hunting/ca13ccd1afea.jpg"}]},{"title":"雾帆灯屿","shots":[{"label":"双桅泊位","src":"hunting/2e6b7a58752c.jpg"},{"label":"鱼市入口","src":"hunting/3157c24b53b3.jpg"},{"label":"群岛路线","src":"hunting/d2a9af86d45e.jpg"},{"label":"浅滩遭遇","src":"hunting/71fe7369f6f7.jpg"},{"label":"碎帆巨鳐","src":"hunting/14eaee595900.jpg"},{"label":"潮岸人家","src":"hunting/f3be62b94c3b.jpg"},{"label":"潮声客栈","src":"hunting/c03711063c55.jpg"},{"label":"栈桥宝箱","src":"hunting/f622f2772528.jpg"},{"label":"客栈灯火","src":"hunting/6da5f9221033.jpg"},{"label":"灯塔夜哨","src":"hunting/05b4d7537b41.jpg"},{"label":"渔港夜色","src":"hunting/25f98b86a6d2.jpg"},{"label":"灯岬石阶","src":"hunting/fe939b0cb740.jpg"}]},{"title":"绯铜矿脊","shots":[{"label":"矿镇入夜","src":"hunting/563ee4bce773.jpg"},{"label":"矿镇入口","src":"hunting/5d5a80838bb3.jpg"},{"label":"矿脊路线","src":"hunting/8b46c969fe27.jpg"},{"label":"矿脊遭遇","src":"hunting/0159905f534e.jpg"},{"label":"赤炉巨傀","src":"hunting/3cadb429783b.jpg"},{"label":"绞盘与高炉","src":"hunting/6d41d48e1bdc.jpg"},{"label":"山顶熔炉","src":"hunting/e4fd71aee8e2.jpg"},{"label":"矿道宝箱","src":"hunting/2b758bc4d9f2.jpg"},{"label":"熔炉之夜","src":"hunting/032fa1362375.jpg"},{"label":"铜钉旅店","src":"hunting/c61c3a25dbdd.jpg"},{"label":"运矿索道","src":"hunting/005616d7716f.jpg"},{"label":"旅店灯火","src":"hunting/bbfb99cad6f5.jpg"}]},{"title":"雪杉钟院","shots":[{"label":"钟院夜祷","src":"hunting/8713bb6f55b0.jpg"},{"label":"雪镇入口","src":"hunting/1ac791644ee5.jpg"},{"label":"钟院路线","src":"hunting/5d5988f23a4c.jpg"},{"label":"雪坡遭遇","src":"hunting/d81cc0ba1889.jpg"},{"label":"霜钟巨像","src":"hunting/cb650730fbdf.jpg"},{"label":"雪中礼拜堂","src":"hunting/145e4fb558fd.jpg"},{"label":"松脂火舍","src":"hunting/f37b2178710f.jpg"},{"label":"回廊小径","src":"hunting/a06594ed7602.jpg"},{"label":"雪坡宝箱","src":"hunting/6b2bbaa0e946.jpg"},{"label":"雪夜火舍","src":"hunting/6ebac4c69b41.jpg"},{"label":"钟院双塔","src":"hunting/59caa48f526f.jpg"},{"label":"雪街暮色","src":"hunting/c46b91e5867b.jpg"}]}];
+const notes={
+'赤枫磨坊谷':['沿水车旁的小路去枫叶酒馆。若看见伐木营地的木垛，便顺着溪流往上游走，山口的双塔会从枫林里露出来。','枫冠夜枭','夜枭借逆风夺走蓄力。先打掉眠火蛾，免得鳞粉耗光技力。'],
+'雾帆灯屿':['穿过鱼市，沿木栈桥追着船帆走。到了潮声客栈，抬头找灯塔，通往灯岬的石阶就在那头。','碎帆巨鳐','巨鳐每隔一轮拍浪。赶在重钳落下前，先解决礁背蟹。'],
+'绯铜矿脊':['矿车停在路旁，井架上的绞盘还在转。过了铜钉旅店，登上横跨山谷的吊桥，就能望见山顶的炉火。','赤炉巨傀','小心反冲和拉索同时袭来。先拆掉绞盘偶，再攻巨傀。'],
+'雪杉钟院':['从礼拜堂的彩窗下启程，踏着石阶上山。在松脂火舍暖暖手，再穿过回廊，去看双塔间的铜钟。','霜钟巨像','和声幽灵能替巨像补盾。先让它噤声，再集中破盾。']
+};
+const $=id=>document.getElementById(id);
+const light=$('light'), strip=$('strip'), nav=$('zones'), viewer=$('viewer');
+const pad=n=>String(n).padStart(2,'0');
+let z=0, n=0;
+function zoom(on){
+ viewer.classList.toggle('big',on);
+ viewer.scrollTop=viewer.scrollLeft=0;
+ $('zoom').textContent=on?'适应窗口':'原尺寸';
+}
+function enlarge(){
+ const pic=places[z].shots[n];
+ $('full').src=pic.src;
+ $('full').alt=$('detail').textContent=places[z].title+' · '+pic.label+'　'+$('count').textContent;
+ zoom(false);
+ if(!light.open) light.showModal();
+}
+function show(index){
+ const pics=places[z].shots;
+ n=(index+pics.length)%pics.length;
+ document.querySelectorAll('[data-shot]').forEach(el=>el.setAttribute('aria-pressed',Number(el.dataset.shot)===(n>=5?0:n)));
+ $('frame').src=pics[n].src;
+ $('frame').alt=places[z].title+' · '+pics[n].label;
+ $('count').textContent=pad(n+1)+' / '+pad(pics.length);
+ $('label').textContent=pics[n].label;
+ Array.from(strip.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+ const b=strip.children[n], offset=b.getBoundingClientRect().left-strip.getBoundingClientRect().left;
+ if(offset<0||offset+b.offsetWidth>strip.clientWidth) strip.scrollLeft+=offset+(b.offsetWidth-strip.clientWidth)/2;
+ if(light.open) enlarge();
+}
+function visit(index){
+ const keep=typeof n==="number" && n>0 && n<=4?n:0;
+ z=index;
+ const place=places[z], note=notes[place.title];
+ Array.from(nav.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===z));
+ $('title').textContent=place.title;
+ $('route').textContent=note[0];
+ $('boss').textContent='首领 · '+note[1];
+ $('hint').textContent=note[2];
+ strip.replaceChildren();
+ place.shots.forEach((pic,i)=>{
+  const b=document.createElement('button'), thumb=new Image();
+  thumb.src=pic.src;thumb.alt=pic.label;b.title=pic.label;b.append(thumb);
+  b.onclick=()=>show(i);strip.append(b);
+ });
+ show(keep);
+}
+places.forEach((p,i)=>{
+ const b=document.createElement('button'), mark=document.createElement('i');
+ mark.textContent=['I','II','III','IV'][i];
+ b.append(mark,p.title);b.onclick=()=>visit(i);nav.append(b);
+});
+document.querySelectorAll('[data-shot]').forEach(b=>b.onclick=()=>show(Number(b.dataset.shot)));
+document.querySelectorAll('[data-by]').forEach(b=>b.onclick=()=>show(n+Number(b.dataset.by)));
+$('expand').onclick=$('stage').onclick=enlarge;
+$('zoom').onclick=$('full').onclick=()=>zoom(!viewer.classList.contains('big'));
+$('close').onclick=()=>light.close();
+document.addEventListener('keydown',ev=>{
+ if(ev.altKey||ev.metaKey||ev.ctrlKey) return;
+ if(ev.key==='ArrowRight') show(n+1);
+ else if(ev.key==='ArrowLeft') show(n-1);
+ else if(/^[1-4]$/.test(ev.key)) visit(Number(ev.key)-1);
+ else if(ev.key.toLowerCase()==='f'&&!ev.repeat) light.open?light.close():enlarge();
+ else return;
+ ev.preventDefault();
+});
+visit(0);
+</script>
+</html>

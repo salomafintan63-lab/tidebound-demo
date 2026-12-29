@@ -1,0 +1,102 @@
+:root{--gold:#edca86;--ivory:#faf0d8;--blue:#091820;--low:#afc4c3;--line:#e4cc9040;--song:"Songti SC",STSong,"Noto Serif CJK SC",SimSun,serif}
+*{box-sizing:border-box}
+body{margin:auto;width:min(93%,1560px);min-height:100vh;padding-bottom:30px;color:var(--ivory);background:radial-gradient(ellipse at 24% 0%,#193940,transparent 70%) no-repeat,var(--blue);background-size:100% 105vh;font:15px/1.6 "Microsoft YaHei UI","PingFang SC",sans-serif}
+a,button,select{font:inherit;color:inherit;cursor:pointer;text-decoration:none;touch-action:manipulation}
+button,select{border:0;background:none;padding:0;min-height:40px}
+select{background:#102932;border:1px solid var(--line);color:var(--ivory);padding:0 .65em}
+a:hover,button:hover{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+header,.mark,nav,.title,.chooser,.tools,.porttitle,#spots button,.actions,.ribbon,footer,.triptych span{display:flex;align-items:center;justify-content:space-between}
+header{padding:18px 0;gap:10px;border-bottom:1px solid var(--line)}
+.mark{gap:.55em;font:600 21px/1.5 var(--song);letter-spacing:.09em}
+.mark svg,i,#traveler,#book,.ribbon a,footer a{color:var(--gold)}
+nav,footer{gap:clamp(18px,3vw,50px)}
+nav{color:#d1deda}
+h1,h2,p{margin:0}
+h1{font:600 clamp(30px,3.3vw,52px)/1.3 var(--song);letter-spacing:.12em}
+h2{font:600 clamp(21px,1.85vw,32px)/1.35 var(--song);letter-spacing:.06em}
+p,small,.tools{color:var(--low);font-size:14px}
+.title{margin:clamp(20px,3.7vh,42px) 0 22px;gap:12px;flex-wrap:wrap}
+.chooser button,.actions button:not(#close){width:44px;font:29px/1 Georgia;color:var(--gold)}
+.chooser button:hover,.actions button:hover{background:#edca8616}
+.spread{display:grid;grid-template-columns:minmax(0,2.45fr) minmax(300px,1fr);gap:clamp(24px,3vw,54px)}
+#window{overflow:auto;max-height:74vh;scrollbar-width:thin;scrollbar-color:#ae9160 #39261a}
+#chart{position:relative;width:100%;container-type:inline-size;user-select:none}
+#window.big #chart{width:max(154%,970px)}
+img{width:100%;height:auto;display:block}
+#chart>img{aspect-ratio:1672/941}
+.pin{position:absolute;transform:translate(-50%,-50%);display:grid;place-content:center;white-space:nowrap;color:#fff7dc;min-width:36px;min-height:36px}
+.pin b{display:grid;place-content:center;border-radius:50%;background:#0a2931;color:#ffdea0;box-shadow:0 0 0 1px #342214,0 3px 4px #281806aa;border:2px solid var(--gold);font:600 clamp(11px,1.32cqw,18px) Georgia;width:clamp(22px,2.9cqw,40px);aspect-ratio:1}
+.pin span{position:absolute;top:calc(50% + max(10px,1.35cqw));justify-self:center;padding:.26em .45em;background:#0d2328f7;font:600 clamp(12px,1.48cqw,18px)/1 var(--song);box-shadow:0 1px 4px #0008;border:1px solid #d9ba7d}
+.pin:is([aria-pressed=true],:hover,:focus-visible){z-index:2}
+.pin:is([aria-pressed=true],:hover,:focus-visible) :is(span,b){background:#9c321c;border-color:#ffe5a7;color:white}
+.pin[aria-pressed=true] b{outline:1px solid #fff6be;outline-offset:4px;box-shadow:0 0 15px 8px #ffd053a3}
+#chart.plain .pin{display:none}
+.tools{gap:1.2em;margin-top:7px}
+.tools span{margin-right:auto}
+.tools button{color:var(--gold);white-space:nowrap}
+.porttitle{margin:0 0 18px}
+#preview{display:block;width:100%;position:relative;cursor:zoom-in}
+#preview span{position:absolute;bottom:0;right:0;background:#091820cc;color:var(--ivory);font-size:13px;padding:4px 10px}
+#preview img,.triptych img{aspect-ratio:16/9;object-fit:cover}
+#spots{margin:10px 0 22px}
+#spots button{width:100%;justify-content:flex-start;gap:24px;padding:clamp(8px,1.2vw,18px) 3px;border-bottom:1px solid var(--line);font:600 18px/1.5 var(--song)}
+#spots small,h2 small{font:14px/1.6 "Microsoft YaHei UI","PingFang SC",sans-serif}
+#spots [aria-pressed=true],#spots [aria-pressed=true] small{color:var(--gold)}
+#spots [aria-pressed=true]::after{content:"◆";font:11px Georgia;margin-left:auto}
+#book{display:block;border:1px solid #edca8680;padding:10px;text-align:center}
+#book:hover{background:var(--gold);color:var(--blue)}
+.ribbon{position:sticky;z-index:3;top:0;padding:9px 0;background:#091820f5;border-bottom:1px solid var(--line);box-shadow:0 0 0 1px #09182033}
+.ribbon select{min-width:214px}
+#album section{scroll-margin-top:58px;padding-top:29px}
+#album h2{display:flex;align-items:center;margin-bottom:15px}
+h2 i{font:italic 1em Georgia;margin-right:.65em}
+h2 small{margin-left:1.4em}
+.triptych{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.35vw,23px)}
+.triptych a{cursor:zoom-in}
+.triptych a:hover img{outline:1px solid var(--gold);outline-offset:2px}
+.triptych span{padding:10px 0 8px;font:600 18px/1.5 var(--song)}
+.triptych small{font:13px sans-serif}
+footer{border-top:1px solid var(--line);margin-top:32px;padding:20px 0}
+html:has(dialog[open]){overflow:hidden}
+dialog{border:1px solid var(--line);width:min(96vw,calc(167dvh - 112px),1840px);max-width:98vw;max-height:97dvh;padding:0;background:var(--blue);color:var(--ivory)}
+dialog::backdrop{background:#020a0bf5}
+dialog img{max-height:calc(97dvh - 65px);object-fit:contain;touch-action:pan-y pinch-zoom}
+.actions{padding:6px 14px;gap:8px}
+.actions output{flex:1}
+#close{padding:0 9px}
+@media(max-width:950px){
+ .spread{grid-template-columns:1fr}
+ aside{display:grid;grid-template-columns:1.25fr 1fr;gap:8px 24px;align-items:center}
+ #preview{grid-column:1;grid-row:1/4}
+ .porttitle,#spots{margin:0}
+}
+@media(max-width:700px){
+ body{width:92%}
+ header{flex-direction:column;padding:11px 0}
+ nav{width:100%;font-size:14px;gap:6px}
+ .mark{font-size:19px}
+ .mark svg{height:31px}
+ .title{margin:16px 0}
+ .title h1{font-size:27px}
+ .chooser{margin-left:auto}
+ .chooser button{width:31px}
+ select{font-size:16px;max-width:56vw}
+ .ribbon select{min-width:0}
+ .tools,.tools button{font-size:12px}
+ .tools{gap:9px;margin:0}
+ .spread{gap:10px}
+ #window:not(.big) .pin span{display:none}
+ #window:not(.big) .pin{min-width:27px;min-height:27px}
+ #window:not(.big) .pin b{width:21px;border-width:1px}
+ aside{display:block}
+ .porttitle{margin-bottom:11px}
+ #spots{margin:5px 0 16px}
+ .triptych{grid-template-columns:1fr;gap:10px}
+ .triptych span{font-size:16px;padding-top:6px}
+ #album section{padding-top:22px}
+ .actions{padding:4px 8px;gap:0;font-size:13px}
+ .actions button:not(#close){width:36px}
+ footer{font-size:13px;gap:8px}
+}
+@media(max-width:450px){.chooser{width:100%}.chooser button{width:44px}.chooser select{max-width:none;flex:1}}
